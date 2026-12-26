@@ -1,0 +1,18 @@
+alias: MakeMKV rip notification
+description: Forwards rip results from makemkv-notify to a phone.
+triggers:
+  - trigger: webhook
+    # Must match the last part of webhook_url in the makemkv-notify config.
+    webhook_id: REPLACE_WITH_WEBHOOK_ID
+    allowed_methods:
+      - POST
+    local_only: true
+actions:
+  # The phone's action name is listed under Developer tools > Actions.
+  - action: notify.mobile_app_REPLACE_WITH_PHONE
+    data:
+      title: "{{ trigger.json.title }}"
+      message: "{{ trigger.json.message }}"
+# Rips from several drives can end at the same moment.
+mode: queued
+max: 10
