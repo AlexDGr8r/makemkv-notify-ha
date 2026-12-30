@@ -6,6 +6,12 @@ It only reads and moves MakeMKV's log files. It does not rip, decrypt, or contro
 
 **Status:** a personal tool for macOS, used on one Apple Silicon Mac with MakeMKV 2.1.0. Success notifications are proven on real rips, but failure and crash notifications have only been tested with simulated logs.
 
+## Why
+
+Ripping a disc can take hours, and MakeMKV has no built-in way to alert a phone when it is done. This project fills that gap while staying as local as possible: the watcher runs on the Mac and talks only to your own Home Assistant server. There is no separate notification service to sign up for and no extra account or API key.
+
+The last step depends on Home Assistant's companion app, which normally delivers notifications through Apple's or Google's push service. The app's [local push](https://companion.home-assistant.io/docs/notifications/notification-local/) option can avoid that while the phone is on the home network.
+
 ## How it works
 
 With debug logging on, MakeMKV writes its messages to `~/MakeMKV_log.txt`. On macOS all instances write to that same file and overwrite each other's lines. MakeMKV opens the file only once, at startup, so a background process moves it to `~/Library/Logs/makemkv-notify/` as soon as it appears. The running instance keeps writing to the moved file, and the next instance creates a new one.
