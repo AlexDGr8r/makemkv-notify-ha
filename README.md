@@ -1,8 +1,10 @@
-# makemkv-notify
+# makemkv-notify-ha
 
 Sends a phone notification through [Home Assistant](https://www.home-assistant.io/) when a [MakeMKV](https://www.makemkv.com/) rip or disc backup finishes, partly fails, fails, or is cut short because MakeMKV exited. MakeMKV is used as normal, and any number of instances can run at once.
 
-This is a personal tool for macOS. The log handling is based on the message codes in MakeMKV 2.1.0.
+It only reads and moves MakeMKV's log files. It does not rip, decrypt, or control MakeMKV. This is an unofficial project, not affiliated with MakeMKV or Home Assistant.
+
+**Status:** a personal tool for macOS, used on one Apple Silicon Mac with MakeMKV 2.1.0. Success notifications are proven on real rips, but failure and crash notifications have only been tested with simulated logs.
 
 ## How it works
 
@@ -28,6 +30,16 @@ If Home Assistant cannot be reached, the result is shown as a macOS notification
 
 ## Setup
 
+Download the project and open its folder:
+
+```bash
+git clone https://github.com/AlexDGr8r/makemkv-notify-ha.git
+```
+
+```bash
+cd makemkv-notify-ha
+```
+
 1. **Turn on MakeMKV's log.** When no rip is running, enable *Log debug messages* in MakeMKV's preferences, then quit and reopen every instance. The setting only takes effect at startup.
 
 2. **Create a webhook ID.** Anyone on the network who knows it can trigger the notification, so use a random value:
@@ -44,6 +56,12 @@ If Home Assistant cannot be reached, the result is shown as a macOS notification
    {
      "webhook_url": "http://homeassistant.local:8123/api/webhook/<webhook-id>"
    }
+   ```
+
+   Make the file readable only by you, because it contains the webhook ID:
+
+   ```bash
+   chmod 600 ~/.config/makemkv-notify/config.json
    ```
 
 5. **Send a test notification** from the project folder:
@@ -94,3 +112,7 @@ The background watcher writes to `~/Library/Logs/makemkv-notify.log`.
 ```bash
 python3 -m unittest
 ```
+
+## License
+
+[MIT](LICENSE)
